@@ -1,308 +1,203 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>★☆HrMk-GGの最強サイト☆★</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌈★☆HrMk-GGの超最強サイト☆★🌈</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&display=swap');
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            background-color: #003399;
-            background-image:
-                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,0,0.04) 10px, rgba(255,255,0,0.04) 20px),
-                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,0,255,0.04) 10px, rgba(255,0,255,0.04) 20px);
-            font-family: "MS PGothic", "ＭＳ Ｐゴシック", "Kaisei Decol", sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='24' font-size='24'>⭐</text></svg>"), auto;
-        }
+    body {
+        background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+        background-size: 200% 100%;
+        animation: bgslide 4s linear infinite;
+        font-family: "Comic Sans MS", "MS PGothic", "ＭＳ Ｐゴシック", "Kaisei Decol", cursive, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='24' font-size='24'>⭐</text></svg>"), auto;
+    }
+    @keyframes bgslide { to { background-position: -200% 0; } }
+    body::before {
+        content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background:
+            repeating-linear-gradient(45deg, transparent 0 14px, rgba(255,255,255,.28) 14px 28px),
+            repeating-linear-gradient(-45deg, transparent 0 14px, rgba(0,0,0,.10) 14px 28px);
+    }
 
-        /* ===== 流れ星パーティクル ===== */
-        .star { position: fixed; color: #ffff00; font-size: 20px; pointer-events: none; z-index: 0; animation: fall linear infinite; }
-        @keyframes fall {
-            0%   { transform: translateY(-50px) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-        }
+    /* ===== 流れ星パーティクル ===== */
+    .star { position: fixed; font-size: 20px; pointer-events: none; z-index: 0; animation: fall linear infinite; }
+    @keyframes fall {
+        0%   { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
 
-        /* ===== オーバーレイ ===== */
-        #overlay {
-            position: fixed; inset: 0; background: #000080; z-index: 99999;
-            display: flex; justify-content: center; align-items: center;
-        }
-        #dialog {
-            background: #c0c0c0;
-            border-top: 3px solid #ffffff;
-            border-left: 3px solid #ffffff;
-            border-bottom: 3px solid #404040;
-            border-right: 3px solid #404040;
-            padding: 4px;
-            width: 420px;
-        }
-        .title-bar {
-            background: linear-gradient(90deg, #000080, #1084d0);
-            color: white;
-            font-size: 13px;
-            font-weight: bold;
-            padding: 3px 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: "MS UI Gothic", sans-serif;
-        }
-        .title-bar-btns span {
-            display: inline-block;
-            background: #c0c0c0;
-            border-top: 2px solid #fff;
-            border-left: 2px solid #fff;
-            border-bottom: 2px solid #404040;
-            border-right: 2px solid #404040;
-            width: 16px; height: 14px;
-            font-size: 10px;
-            text-align: center;
-            line-height: 14px;
-            color: #000;
-            cursor: pointer;
-        }
-        .dialog-body {
-            background: #c0c0c0;
-            padding: 20px;
-            text-align: center;
-            font-family: "MS UI Gothic", "MS PGothic", sans-serif;
-        }
-        .dialog-body p {
-            font-size: 18px;
-            font-weight: bold;
-            color: #000;
-            margin-bottom: 20px;
-        }
-        .dialog-body p span {
-            font-size: 28px;
-            display: block;
-            color: #000080;
-            text-shadow: 2px 2px 0 #ff00ff;
-        }
-        .win-btn {
-            background: #c0c0c0;
-            border-top: 2px solid #fff;
-            border-left: 2px solid #fff;
-            border-bottom: 2px solid #404040;
-            border-right: 2px solid #404040;
-            font-size: 16px;
-            font-weight: bold;
-            font-family: "MS UI Gothic", sans-serif;
-            padding: 6px 30px;
-            margin: 0 8px;
-            cursor: pointer;
-        }
-        .win-btn:active {
-            border-top: 2px solid #404040;
-            border-left: 2px solid #404040;
-            border-bottom: 2px solid #fff;
-            border-right: 2px solid #fff;
-        }
+    /* ===== オーバーレイ(最初のポップアップ) ===== */
+    #overlay {
+        position: fixed; inset: 0; z-index: 99999;
+        background: linear-gradient(135deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+        background-size: 400% 400%; animation: bgmove 3s ease infinite;
+        display: flex; justify-content: center; align-items: center;
+    }
+    @keyframes bgmove { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    #dialog {
+        background: #c0c0c0;
+        border-top: 3px solid #ffffff; border-left: 3px solid #ffffff;
+        border-bottom: 3px solid #404040; border-right: 3px solid #404040;
+        padding: 4px; width: 420px; max-width: 92vw;
+        animation: shake 0.5s infinite;
+    }
+    @keyframes shake { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+    .title-bar {
+        background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00cc00, #0088ff, #8800ff);
+        color: white; font-size: 13px; font-weight: bold; padding: 3px 6px;
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: "MS UI Gothic", sans-serif; text-shadow: 1px 1px 0 #000;
+    }
+    .title-bar-btns span {
+        display: inline-block; background: #c0c0c0;
+        border-top: 2px solid #fff; border-left: 2px solid #fff;
+        border-bottom: 2px solid #404040; border-right: 2px solid #404040;
+        width: 16px; height: 14px; font-size: 10px; text-align: center; line-height: 14px; color: #000; cursor: pointer;
+    }
+    .dialog-body { background: #c0c0c0; padding: 20px; text-align: center; font-family: "MS UI Gothic", "MS PGothic", sans-serif; }
+    .dialog-body p { font-size: 18px; font-weight: bold; color: #000; margin-bottom: 20px; }
+    .dialog-body p span { font-size: 28px; display: block; color: #000080; text-shadow: 2px 2px 0 #ff00ff; }
+    .win-btn {
+        background: #c0c0c0;
+        border-top: 2px solid #fff; border-left: 2px solid #fff;
+        border-bottom: 2px solid #404040; border-right: 2px solid #404040;
+        font-size: 16px; font-weight: bold; font-family: "MS UI Gothic", sans-serif;
+        padding: 6px 30px; margin: 0 8px; cursor: pointer;
+    }
+    .win-btn:active { border-top: 2px solid #404040; border-left: 2px solid #404040; border-bottom: 2px solid #fff; border-right: 2px solid #fff; }
 
-        /* ===== メイン ===== */
-        .wrapper {
-            position: relative;
-            z-index: 1;
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 0 10px 60px;
-        }
+    /* ===== メイン(スライド風) ===== */
+    .wrapper {
+        position: relative; z-index: 1; max-width: 820px; margin: 14px auto 60px; padding: 0 14px 20px;
+        background:
+            radial-gradient(circle, rgba(255,255,255,.9) 20%, transparent 21%) 0 0 / 28px 28px,
+            linear-gradient(180deg, #ffffaa, #ffccff 50%, #aaffff);
+        border: 14px solid transparent;
+        border-image: repeating-linear-gradient(45deg, #f00 0 14px, #ff0 14px 28px, #0f0 28px 42px, #0ff 42px 56px, #00f 56px 70px, #f0f 70px 84px) 14;
+        box-shadow: 12px 12px 0 #000;
+    }
+    .ppt-titlebar {
+        margin: 0 -14px 10px; padding: 6px 10px;
+        background: linear-gradient(90deg, #d24726, #ff9900, #ffee00, #33cc33, #0099ff, #cc33ff);
+        color: #fff; font: bold 14px "MS UI Gothic", sans-serif; text-shadow: 2px 2px 0 #000;
+        display: flex; justify-content: space-between;
+    }
 
-        /* マーキー */
-        .marquee-bar {
-            background: #ffff00;
-            border-bottom: 4px solid #ff0000;
-            border-top: 4px solid #ff0000;
-            font-size: 20px;
-            font-weight: bold;
-            color: #ff0000;
-            padding: 6px 0;
-            width: 100%;
-            font-family: "MS PGothic", sans-serif;
-        }
+    .marquee-bar {
+        background: linear-gradient(90deg, #ff0, #f0f, #0ff, #ff0);
+        border-bottom: 4px dashed #ff0000; border-top: 4px dashed #0000ff;
+        font-size: 20px; font-weight: bold; color: #ff0000; padding: 6px 0; margin: 0 -14px;
+    }
 
-        /* タイトル */
-        .title-block {
-            text-align: center;
-            padding: 20px 10px 10px;
-            background: linear-gradient(180deg, #ff00ff 0%, #ffff00 50%, #00ffff 100%);
-            border: 8px ridge #ff6600;
-            margin: 12px 0;
-            position: relative;
-        }
-        .word-art {
-            font-size: clamp(36px, 10vw, 72px);
-            font-weight: 900;
-            font-family: "MS PGothic", Impact, sans-serif;
-            color: #ff0000;
-            -webkit-text-stroke: 3px #000080;
-            text-shadow:
-                5px 5px 0 #ffff00,
-                -3px -3px 0 #00ff00,
-                8px 8px 0 #000;
-            display: block;
-            line-height: 1.1;
-            transform: perspective(300px) rotateX(10deg) skewX(-3deg);
-            letter-spacing: 4px;
-        }
-        .visitor-badge {
-            display: inline-block;
-            background: #ff0000;
-            color: #ffff00;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 4px 16px;
-            border: 3px dashed #ffffff;
-            margin-top: 10px;
-            animation: blink 0.6s step-end infinite;
-            font-family: "MS PGothic", sans-serif;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
+    .construction {
+        margin: 12px 0; padding: 8px; text-align: center; font-weight: 900; font-size: 18px; color: #fff; text-shadow: 2px 2px 0 #000;
+        background: repeating-linear-gradient(45deg, #ffdd00 0 20px, #111 20px 40px); border: 4px ridge #f00;
+    }
+    .construction span { background: #000; padding: 4px 14px; display: inline-block; letter-spacing: 3px; }
 
-        /* セクションバナー */
-        .section-banner {
-            text-align: center;
-            margin: 20px 0 12px;
-            position: relative;
-        }
-        .section-banner-inner {
-            display: inline-block;
-            background: #ffff00;
-            color: #ff0000;
-            font-size: clamp(18px, 4vw, 28px);
-            font-weight: 900;
-            font-family: "MS PGothic", sans-serif;
-            padding: 8px 30px;
-            border: 5px solid #ff0000;
-            box-shadow: 6px 6px 0 #000, -2px -2px 0 #fff;
-            text-shadow: 3px 3px 0 #000;
-            transform: rotate(-1deg);
-            letter-spacing: 3px;
-        }
+    .title-block {
+        text-align: center; padding: 20px 10px 14px; margin: 12px 0;
+        background: linear-gradient(180deg, #ff00ff 0%, #ffff00 33%, #00ffff 66%, #ff00ff 100%);
+        background-size: 100% 300%; animation: tbslide 3s linear infinite;
+        border: 10px ridge #ff6600; position: relative;
+    }
+    @keyframes tbslide { to { background-position: 0 300%; } }
+    .word-art {
+        display: block; font-family: Impact, "MS PGothic", sans-serif; font-weight: 900;
+        font-size: clamp(34px, 10vw, 76px); line-height: 1.15; letter-spacing: 3px;
+        -webkit-text-stroke: 3px #000; paint-order: stroke fill;
+        text-shadow: 5px 5px 0 #000, 8px 8px 0 #fff;
+        transform: perspective(300px) rotateX(12deg) skewX(-4deg);
+    }
+    .wobble span { display: inline-block; animation: wob 0.9s ease-in-out infinite; }
+    @keyframes wob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
 
-        /* ボタングリッド */
-        .btn-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-        @media(max-width: 480px) { .btn-grid { grid-template-columns: 1fr; } }
+    .visitor-badge {
+        display: inline-block; background: #ff0000; color: #ffff00; font-size: 15px; font-weight: bold;
+        padding: 4px 16px; border: 3px dashed #ffffff; margin-top: 10px; animation: blink 0.7s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
 
-        .ppt-btn {
-            display: block;
-            text-decoration: none;
-            padding: 16px 12px;
-            font-size: clamp(14px, 3vw, 20px);
-            font-weight: 900;
-            font-family: "MS PGothic", sans-serif;
-            text-align: center;
-            border-radius: 0;
-            border: 4px outset;
-            position: relative;
-            overflow: hidden;
-            transition: filter 0.1s;
-        }
-        .ppt-btn:active { border-style: inset; }
-        .ppt-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%, rgba(0,0,0,0.2) 100%);
-            pointer-events: none;
-        }
-        .ppt-btn:hover { filter: brightness(1.2); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #000; }
+    .burst {
+        position: absolute; display: grid; place-items: center; text-align: center;
+        width: 74px; height: 74px; background: #ff0; color: #f00; font: 900 14px/1.1 Impact, sans-serif;
+        text-shadow: 1px 1px 0 #000; transform: rotate(14deg); animation: pulse 0.8s ease-in-out infinite; z-index: 3;
+    }
+    @keyframes pulse { 0%,100% { scale: 1; } 50% { scale: 1.2; } }
 
-        .btn-tag {
-            display: block;
-            font-size: 11px;
-            margin-bottom: 4px;
-            opacity: 0.85;
-            letter-spacing: 1px;
-        }
+    .clipart-row { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 32px; padding: 10px 0; animation: spin-row 6s linear infinite; }
+    @keyframes spin-row { 0%,100% { letter-spacing: 6px; } 50% { letter-spacing: 26px; } }
 
-        /* ボタン個別色 */
-        .c1  { background: #ff3300; color: #ffff00; border-color: #ff9966; text-shadow: 2px 2px 0 #000; }
-        .c2  { background: #0033ff; color: #00ffff; border-color: #66aaff; text-shadow: 2px 2px 0 #000; }
-        .c3  { background: #009900; color: #ffff00; border-color: #66ff66; text-shadow: 2px 2px 0 #000; }
-        .c4  { background: #cc00cc; color: #ffffff; border-color: #ff66ff; text-shadow: 2px 2px 0 #000; }
-        .c5  { background: #ff6600; color: #ffffff; border-color: #ffcc00; text-shadow: 2px 2px 0 #000; }
-        .c6  { background: #006666; color: #00ffff; border-color: #00cccc; text-shadow: 2px 2px 0 #000; }
-        .c7  { background: #990000; color: #ffcccc; border-color: #ff6666; text-shadow: 2px 2px 0 #000; }
-        .c8  { background: #333300; color: #ffff00; border-color: #999900; text-shadow: 2px 2px 0 #000; }
-        .c9  { background: #660066; color: #ffccff; border-color: #cc00cc; text-shadow: 2px 2px 0 #000; }
-        .c10 { background: #003366; color: #66ccff; border-color: #0066cc; text-shadow: 2px 2px 0 #000; }
-        .c11 { background: #cc3300; color: #ffffff; border-color: #ff9900; text-shadow: 2px 2px 0 #000; }
-        .c12 { background: #006600; color: #ccffcc; border-color: #33cc33; text-shadow: 2px 2px 0 #000; }
-        .c13 { background: #660000; color: #ffcccc; border-color: #cc0000; text-shadow: 2px 2px 0 #000; }
+    .notice {
+        margin: 10px 0; padding: 12px; text-align: center; background: #fff; border: 6px double #f0f; font-size: 18px; font-weight: 900;
+    }
+    .notice b:nth-child(1) { color: #f00; font-family: "Brush Script MT", cursive; font-size: 24px; }
+    .notice b:nth-child(2) { color: #00f; font-family: Impact, sans-serif; }
+    .notice b:nth-child(3) { color: #0a0; font-family: "Papyrus", fantasy; font-size: 22px; }
+    .notice b:nth-child(4) { color: #f0f; font-family: "Courier New", monospace; }
 
-        /* クリップアート風デコ */
-        .clipart-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            font-size: 32px;
-            padding: 10px 0;
-            animation: spin-row 8s linear infinite;
-        }
-        @keyframes spin-row {
-            0%,100% { letter-spacing: 10px; }
-            50% { letter-spacing: 30px; }
-        }
+    .section-banner { text-align: center; margin: 22px 0 14px; }
+    .section-banner-inner {
+        display: inline-block; font-size: clamp(20px, 5vw, 32px); font-weight: 900; padding: 8px 28px; letter-spacing: 3px;
+        background: linear-gradient(90deg, #ff0, #f80, #f00, #f0f, #00f, #0ff, #0f0, #ff0);
+        background-size: 200% 100%; animation: bgslide 2s linear infinite;
+        border: 6px dashed #000; box-shadow: 8px 8px 0 #000, -3px -3px 0 #fff; transform: rotate(-2deg);
+        -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 3px 3px 0 #000; color: #fff;
+    }
 
-        .footer-block {
-            text-align: center;
-            background: #000080;
-            border: 4px ridge #ffff00;
-            padding: 16px;
-            margin: 20px 0;
-            color: #00ff00;
-            font-size: 13px;
-            font-family: "MS PGothic", monospace;
-        }
-        .footer-block .copy { color: #ffff00; font-size: 11px; margin-top: 6px; }
+    /* ボタングリッド */
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 10px; }
+    @media (max-width: 520px) { .btn-grid { grid-template-columns: 1fr; } }
 
-        /* BGMパネル */
-        #music-panel {
-            position: fixed; bottom: 16px; right: 16px;
-            background: #c0c0c0;
-            border-top: 2px solid #fff;
-            border-left: 2px solid #fff;
-            border-bottom: 2px solid #404040;
-            border-right: 2px solid #404040;
-            padding: 4px;
-            z-index: 9999;
-            width: 180px;
-            display: none;
-            font-family: "MS UI Gothic", sans-serif;
-        }
-        #music-panel .tb {
-            background: linear-gradient(90deg, #000080, #1084d0);
-            color: #fff;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 2px 5px;
-            margin-bottom: 6px;
-        }
-        #music-panel button {
-            background: #c0c0c0;
-            border-top: 2px solid #fff;
-            border-left: 2px solid #fff;
-            border-bottom: 2px solid #404040;
-            border-right: 2px solid #404040;
-            font-size: 11px;
-            cursor: pointer;
-            padding: 2px 8px;
-            margin: 2px;
-            font-family: inherit;
-        }
-    </style>
+    .ppt-btn {
+        display: block; position: relative; text-decoration: none; text-align: center; padding: 20px 10px 16px;
+        font-weight: 900; font-size: clamp(16px, 3.8vw, 24px); color: #fff;
+        -webkit-text-stroke: 1.5px #000; paint-order: stroke fill; text-shadow: 3px 3px 0 #000;
+        background: linear-gradient(135deg, hsl(var(--h) 100% 55%), hsl(calc(var(--h) + 120) 100% 55%) 50%, hsl(calc(var(--h) + 240) 100% 55%));
+        border: 6px outset hsl(calc(var(--h) + 60) 100% 70%);
+        box-shadow: 6px 6px 0 #000; animation: hue 3s linear infinite;
+        transform: rotate(var(--r));
+    }
+    .ppt-btn:nth-child(odd) { font-family: "Comic Sans MS", cursive; }
+    .ppt-btn:nth-child(even) { font-family: Impact, "MS PGothic", sans-serif; letter-spacing: 2px; }
+    .ppt-btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.5), transparent 50%, rgba(0,0,0,.25)); pointer-events: none; }
+    .ppt-btn:hover { animation: hue 0.6s linear infinite, jig 0.2s linear infinite; }
+    .ppt-btn:active { border-style: inset; }
+    @keyframes hue { to { filter: hue-rotate(360deg); } }
+    @keyframes jig { 0%,100% { translate: -3px 0; } 50% { translate: 3px -3px; } }
+    .btn-tag { display: block; font-size: 12px; margin-bottom: 4px; letter-spacing: 1px; -webkit-text-stroke: 1px #000; }
+    .ppt-btn .burst { right: -14px; top: -22px; }
+    .span-all { grid-column: 1 / -1; }
+
+    .footer-block {
+        text-align: center; background: #000; border: 6px ridge #ffff00; padding: 16px; margin: 20px 0 0;
+        color: #00ff00; font-size: 13px; font-family: "MS PGothic", monospace;
+    }
+    .footer-block .copy { color: #ffff00; font-size: 11px; margin-top: 6px; }
+    .counter { display: inline-block; background: #000; color: #0f0; border: 3px inset #888; font: bold 22px "Courier New", monospace; padding: 2px 8px; letter-spacing: 4px; }
+
+    /* BGMパネル */
+    #music-panel {
+        position: fixed; bottom: 16px; right: 16px; background: #c0c0c0;
+        border-top: 2px solid #fff; border-left: 2px solid #fff; border-bottom: 2px solid #404040; border-right: 2px solid #404040;
+        padding: 4px; z-index: 9999; width: 180px; display: none; font-family: "MS UI Gothic", sans-serif;
+    }
+    #music-panel .tb { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f); color: #fff; font-size: 11px; font-weight: bold; padding: 2px 5px; margin-bottom: 6px; text-shadow: 1px 1px 0 #000; }
+    #music-panel button {
+        background: #c0c0c0; border-top: 2px solid #fff; border-left: 2px solid #fff; border-bottom: 2px solid #404040; border-right: 2px solid #404040;
+        font-size: 11px; cursor: pointer; padding: 2px 8px; margin: 2px; font-family: inherit;
+    }
+
+    @keyframes slow-float { 0%,100% { transform: rotate(3deg) scale(1); } 50% { transform: rotate(-2deg) scale(1.05); } }
+    @keyframes vibe { 0%,100% { translate: -6px 0; } 50% { translate: 6px 4px; } }
+</style>
 </head>
 <body>
 
@@ -313,10 +208,8 @@
 <div id="overlay">
     <div id="dialog">
         <div class="title-bar">
-            <span>🌟 HrMk-GG 最強サイト v3.0</span>
-            <span class="title-bar-btns">
-                <span>_</span><span>□</span><span>×</span>
-            </span>
+            <span>🌈 HrMk-GG 超最強サイト v4.0</span>
+            <span class="title-bar-btns"><span>_</span><span>□</span><span>×</span></span>
         </div>
         <div class="dialog-body">
             <p>⚠️ 警告 ⚠️<span>ぶち上げますか？</span></p>
@@ -328,75 +221,34 @@
 
 <div class="wrapper">
 
-    <!-- マーキー -->
+    <div class="ppt-titlebar"><span>📊 プレゼンテーション1 - Microsoft PowerPoint</span><span>スライド 1 / 1</span></div>
+
     <div class="marquee-bar">
-        <marquee scrollamount="15">★☆★　最強サイトにようこそ！あなたは 1000000 人目の訪問者です！！✨🎉　★☆★　このサイトは Internet Explorer 6.0 で最適表示されます　★☆★</marquee>
+        <marquee scrollamount="15">🌈★☆★　超最強サイトにようこそ！あなたは 1000000 人目の訪問者です！！✨🎉　★☆★　このサイトは Internet Explorer 6.0 で最適表示されます　★☆★　キリ番を踏んだ人はおめでとう！！🌈</marquee>
     </div>
 
-    <!-- タイトル -->
+    <div class="construction"><span>🚧 工事中 🚧 (ずっと)</span></div>
+
     <div class="title-block">
-        <span class="word-art">★☆最強サイト☆★<br>ようこそ！！</span>
+        <span class="word-art wobble" data-rb="★☆超最強サイト☆★|リンク集！！"></span>
         <div class="visitor-badge">✨ あなたは 1,000,000 人目の訪問者です！！ 🎉</div>
     </div>
 
-    <div class="clipart-row">💎 🌟 💥 🎮 🔥 ⚡ 💫 🎯 💎</div>
+    <div class="clipart-row">🌈 💎 🌟 💥 🎮 🔥 ⚡ 💫 🎯 💎 🌈</div>
+
+    <div class="notice">
+        <b>ここは</b> <b>HrMk-GGが</b> <b>作ったサイトの</b> <b>リンク集だよ！！</b>
+    </div>
 
     <!-- ゲームコーナー -->
-    <div class="section-banner">
-        <div class="section-banner-inner">★☆ 自作ゲームコーナー ☆★</div>
-    </div>
-
-    <div class="btn-grid">
-        <a href="https://hrmk-gg.github.io/RealTimeMessage" class="ppt-btn c1">
-            <span class="btn-tag">【極・弾幕】</span>RealTimeMessage
-        </a>
-        <a href="https://hrmk-gg.github.io/othello/" class="ppt-btn c2">
-            <span class="btn-tag">【ONLINE対応】</span>極・オセロ
-        </a>
-        <a href="https://hrmk-gg.github.io/tetris" class="ppt-btn c3">
-            <span class="btn-tag">【簡単操作】</span>テトリス
-        </a>
-        <a href="https://hrmk-gg.github.io/button" class="ppt-btn c4">
-            <span class="btn-tag">【連打】</span>伝説の赤いボタン
-        </a>
-        <a href="https://hrmk-gg.github.io/clicker" class="ppt-btn c5">
-            <span class="btn-tag">【クリック】</span>clicker
-        </a>
-        <a href="https://hrmk-gg.github.io/WordWolf" class="ppt-btn c6">
-            <span class="btn-tag">【パーティー】</span>WordWolf
-        </a>
-        <a href="https://hrmk-gg.github.io/anpan" class="ppt-btn c7" style="grid-column: span 2;">
-            <span class="btn-tag">【？？？】</span>anpan
-        </a>
-    </div>
+    <div class="section-banner"><div class="section-banner-inner">★☆ 自作ゲームコーナー ☆★</div></div>
+    <div class="btn-grid" id="games"></div>
 
     <div class="clipart-row">🏆 👾 🕹️ 🎲 👑 🎮 🏅 👾 🏆</div>
 
     <!-- ツールコーナー -->
-    <div class="section-banner">
-        <div class="section-banner-inner" style="transform: rotate(1deg);">★☆ ツールコーナー ☆★</div>
-    </div>
-
-    <div class="btn-grid">
-        <a href="https://hrmk-gg.github.io/MomentSwap" class="ppt-btn c8">
-            <span class="btn-tag">【今を共有しよう】</span>MomentSwap
-        </a>
-        <a href="https://hrmk-gg.github.io/holiday" class="ppt-btn c9">
-            <span class="btn-tag">【祝日こそ正義】</span>祝日まで何日？
-        </a>
-        <a href="https://hrmk-gg.github.io/Gmailchecker" class="ppt-btn c10">
-            <span class="btn-tag">【メール確認】</span>Gmailchecker
-        </a>
-        <a href="https://hrmk-gg.github.io/youtube-analyzer" class="ppt-btn c11">
-            <span class="btn-tag">【動画分析】</span>youtube-analyzer
-        </a>
-        <a href="https://hrmk-gg.github.io/Japan" class="ppt-btn c12">
-            <span class="btn-tag">【日本】</span>Japan
-        </a>
-        <a href="https://hrmk-gg.github.io/VHS" class="ppt-btn c13">
-            <span class="btn-tag">【レトロ】</span>VHS
-        </a>
-    </div>
+    <div class="section-banner"><div class="section-banner-inner" style="transform: rotate(2deg);">★☆ ツールコーナー ☆★</div></div>
+    <div class="btn-grid" id="tools"></div>
 
     <div class="clipart-row">🌈 ✨ 🌟 💖 🌈 ✨ 🌟 💖 🌈</div>
 
@@ -410,7 +262,8 @@
     </div>
 
     <div class="footer-block">
-        <div>★ © HrMk-GG 最強サイト ★</div>
+        <div>あなたは <span class="counter">1000000</span> 人目です</div>
+        <div style="margin-top:8px">★ © HrMk-GG 超最強サイト ★</div>
         <div>推奨ブラウザ: Internet Explorer 6.0　推奨解像度: 800×600</div>
         <div class="copy">当サイトへのリンクはご自由に。相互リンク大歓迎！</div>
     </div>
@@ -426,19 +279,86 @@
 
 <audio id="bgm" src="bgm.mp3" loop></audio>
 
-<style>
-    @keyframes slow-float { 0%,100% { transform: rotate(3deg) scale(1); } 50% { transform: rotate(-2deg) scale(1.05); } }
-</style>
-
 <script>
+    const BASE = 'https://hrmk-gg.github.io/';
+    // n: 新作(NEW!!マーク)
+    const GAMES = [
+        { p: 'RealTimeMessage', tag: '【極・弾幕】', name: 'RealTimeMessage' },
+        { p: 'othello/', tag: '【ONLINE対応】', name: '極・オセロ' },
+        { p: 'tetris', tag: '【簡単操作】', name: 'テトリス' },
+        { p: 'button', tag: '【連打】', name: '伝説の赤いボタン' },
+        { p: 'clicker', tag: '【クリック】', name: 'clicker' },
+        { p: 'WordWolf', tag: '【パーティー】', name: 'WordWolf' },
+        { p: 'janken', tag: '【勝負】', name: 'じゃんけん', n: 1 },
+        { p: 'voxel-craft/minecraft-clone', tag: '【マイクラ風】', name: 'voxel-craft', n: 1 },
+        { p: 'anpan', tag: '【？？？】', name: 'anpan', all: 1 }
+    ];
+    const TOOLS = [
+        { p: 'MomentSwap', tag: '【今を共有しよう】', name: 'MomentSwap' },
+        { p: 'holiday', tag: '【祝日こそ正義】', name: '祝日まで何日？' },
+        { p: 'Gmailchecker', tag: '【メール確認】', name: 'Gmailchecker' },
+        { p: 'youtube-analyzer', tag: '【動画分析】', name: 'youtube-analyzer' },
+        { p: 'Japan', tag: '【日本】', name: 'Japan' },
+        { p: 'VHS', tag: '【レトロ】', name: 'VHS' },
+        { p: 'yt', tag: '【動画】', name: 'yt', n: 1 },
+        { p: 'komakatimer', tag: '【タイマー】', name: 'komakatimer', n: 1 },
+        { p: 'kotonoha', tag: '【？？？】', name: 'kotonoha', n: 1 },
+        { p: 'mememaker', tag: '【ミーム】', name: 'mememaker', n: 1 },
+        { p: 'petudy', tag: '【？？？】', name: 'petudy', n: 1, all: 1 }
+    ];
+
+    // 星型(NEW!!用)のclip-pathを作る
+    function starPoly(points) {
+        const out = [];
+        for (let i = 0; i < points * 2; i++) {
+            const r = i % 2 === 0 ? 50 : 32, a = (Math.PI * i) / points - Math.PI / 2;
+            out.push((50 + r * Math.cos(a)).toFixed(1) + '% ' + (50 + r * Math.sin(a)).toFixed(1) + '%');
+        }
+        return 'polygon(' + out.join(',') + ')';
+    }
+    const STAR = starPoly(12);
+
+    function render(list, id) {
+        const box = document.getElementById(id);
+        list.forEach((it, i) => {
+            const a = document.createElement('a');
+            a.className = 'ppt-btn' + (it.all ? ' span-all' : '');
+            a.href = BASE + it.p;
+            a.style.setProperty('--h', (i * 47) % 360);
+            a.style.setProperty('--r', (i % 2 ? 1 : -1) * (0.5 + (i % 3) * 0.6) + 'deg');
+            a.style.animationDelay = (-i * 0.4) + 's';
+            const tag = document.createElement('span'); tag.className = 'btn-tag'; tag.textContent = it.tag;
+            a.append(tag, it.name);
+            if (it.n) {
+                const b = document.createElement('span'); b.className = 'burst'; b.style.clipPath = STAR; b.innerHTML = 'NEW<br>!!';
+                a.append(b);
+            }
+            box.append(a);
+        });
+    }
+    render(GAMES, 'games');
+    render(TOOLS, 'tools');
+
+    // 虹色文字
+    document.querySelectorAll('[data-rb]').forEach(el => {
+        let i = 0;
+        for (const ch of el.dataset.rb) {
+            if (ch === '|') { el.append(document.createElement('br')); continue; }
+            const s = document.createElement('span');
+            s.textContent = ch; s.style.color = 'hsl(' + ((i * 41) % 360) + ' 100% 50%)'; s.style.animationDelay = (-i * 0.12) + 's';
+            el.append(s); i++;
+        }
+    });
+
     // 流れ星生成
     const starsEl = document.getElementById('stars');
-    const starChars = ['★','☆','✦','✧','💫','⭐'];
-    for (let i = 0; i < 25; i++) {
+    const starChars = ['★','☆','✦','✧','💫','⭐','🌈','💖','✨'];
+    for (let i = 0; i < 30; i++) {
         const s = document.createElement('div');
         s.className = 'star';
         s.textContent = starChars[Math.floor(Math.random() * starChars.length)];
         s.style.left = Math.random() * 100 + 'vw';
+        s.style.color = 'hsl(' + Math.floor(Math.random() * 360) + ' 100% 55%)';
         s.style.animationDuration = (4 + Math.random() * 8) + 's';
         s.style.animationDelay = (-Math.random() * 10) + 's';
         s.style.fontSize = (12 + Math.random() * 20) + 'px';
@@ -455,6 +375,7 @@
         overlay.style.display = 'none';
         panel.style.display = 'block';
 
+        // 顔が出てくる処理
         setTimeout(() => {
             for (let i = 0; i < 10; i++) {
                 const img = document.createElement('img');
