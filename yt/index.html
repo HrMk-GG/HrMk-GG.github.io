@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Channel Copier — YouTubeチャンネルの題名・説明をまとめてコピー</title>
+<meta name="description" content="YouTubeチャンネルのURLを貼るだけで、全動画を古い順に一覧。クリックで題名と説明をコピー、全動画をtxtで保存。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f5f9; --bg2: #ffffff; --card: #ffffff; --card-hover: #ffffff;
+    --text: #17171c; --sub: #6a6a78; --line: #e4e4ec; --input: #ffffff;
+    --accent: #ff2d4a; --accent2: #ff7a3d; --accent-soft: rgba(255,45,74,.10);
+    --ok: #12b76a; --shadow: 0 1px 2px rgba(20,20,40,.05), 0 8px 24px rgba(20,20,40,.06);
+    --shadow-lg: 0 2px 4px rgba(20,20,40,.06), 0 18px 40px rgba(20,20,40,.14);
+    --glow1: rgba(255,45,74,.14); --glow2: rgba(255,122,61,.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0c10; --bg2: #14141a; --card: #16161d; --card-hover: #1b1b24;
+      --text: #f3f3f7; --sub: #9b9bab; --line: #272733; --input: #101016;
+      --accent-soft: rgba(255,45,74,.16); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+      --shadow-lg: 0 2px 4px rgba(0,0,0,.5), 0 18px 40px rgba(0,0,0,.55);
+      --glow1: rgba(255,45,74,.18); --glow2: rgba(255,122,61,.10);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0c10; --bg2: #14141a; --card: #16161d; --card-hover: #1b1b24;
+    --text: #f3f3f7; --sub: #9b9bab; --line: #272733; --input: #101016;
+    --accent-soft: rgba(255,45,74,.16); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    --shadow-lg: 0 2px 4px rgba(0,0,0,.5), 0 18px 40px rgba(0,0,0,.55);
+    --glow1: rgba(255,45,74,.18); --glow2: rgba(255,122,61,.10);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+    line-height: 1.55; min-height: 100vh;
+    background-image:
+      radial-gradient(900px 420px at 12% -8%, var(--glow1), transparent 60%),
+      radial-gradient(800px 380px at 92% -4%, var(--glow2), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 6px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
+  .logo { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: #fff;
+          background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 6px 16px rgba(255,45,74,.35); }
+  .top-actions { display: flex; gap: 8px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2);
+              display: grid; place-items: center; transition: .15s; }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .icon-btn svg { width: 19px; height: 19px; }
+
+  /* hero */
+  .hero { text-align: center; padding: 38px 0 22px; }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 46px); line-height: 1.15; letter-spacing: -.035em; font-weight: 850; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0 auto; max-width: 560px; color: var(--sub); font-size: 15.5px; }
+  body.loaded .hero { padding: 14px 0 6px; }
+  body.loaded .hero h1, body.loaded .hero p { display: none; }
+
+  /* search */
+  .search { margin: 22px auto 0; max-width: 780px; display: flex; gap: 8px; padding: 8px; border-radius: 20px;
+            background: var(--bg2); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-lg); }
+  .search .ico { display: grid; place-items: center; padding-left: 10px; color: var(--sub); }
+  .search .ico svg { width: 20px; height: 20px; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 16px; padding: 12px 6px; }
+  .go { border: 0; border-radius: 14px; padding: 0 24px; font-weight: 700; color: #fff;
+        background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 6px 16px rgba(255,45,74,.32); transition: .15s; }
+  .go:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .go:disabled { opacity: .55; cursor: default; transform: none; }
+  .hint { text-align: center; margin-top: 12px; font-size: 13px; color: var(--sub); }
+  .hint code { background: var(--accent-soft); color: var(--accent); padding: 2px 7px; border-radius: 7px; font-size: 12.5px; }
+
+  /* progress */
+  .progress { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 18px auto 0; max-width: 780px; opacity: 0; transition: opacity .2s; }
+  .progress.on { opacity: 1; }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .25s; }
+  .status { text-align: center; font-size: 13.5px; color: var(--sub); min-height: 22px; margin-top: 8px; }
+  .status.err { color: #e5383b; font-weight: 600; }
+
+  /* steps (empty state) */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 34px auto 60px; max-width: 880px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
+  .step b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 14px; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 4px; font-size: 15.5px; }
+  .step p { margin: 0; color: var(--sub); font-size: 13.5px; }
+  body.loaded .steps { display: none; }
+
+  /* channel header */
+  .channel { display: none; align-items: center; gap: 16px; margin: 22px 0 8px; padding: 16px 18px; background: var(--card);
+             border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+  body.loaded .channel { display: flex; }
+  .avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: var(--line); flex: none; }
+  .ch-info { min-width: 0; flex: 1; }
+  .ch-name { font-weight: 800; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-sub { color: var(--sub); font-size: 13px; }
+  .ch-link { text-decoration: none; color: var(--accent); font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 11px; background: var(--accent-soft); white-space: nowrap; }
+
+  /* toolbar */
+  .toolbar { display: none; position: sticky; top: 0; z-index: 20; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 0; margin-top: 6px;
+             background: linear-gradient(var(--bg) 70%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  body.loaded .toolbar { display: flex; }
+  .filter { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; }
+  .filter:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .filter svg { width: 18px; height: 18px; color: var(--sub); flex: none; }
+  .filter input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); padding: 11px 0; font-size: 14.5px; }
+  .seg { display: inline-flex; padding: 4px; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; }
+  .seg button { border: 0; background: transparent; padding: 7px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--sub); }
+  .seg button.on { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(255,45,74,.3); }
+  .count { font-size: 13px; color: var(--sub); white-space: nowrap; }
+
+  /* grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; padding: 8px 0 140px; }
+  .grid.list { grid-template-columns: 1fr; }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+          overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: transform .18s, box-shadow .18s, border-color .18s; outline: none; animation: rise .35s both; }
+  .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--accent); background: var(--card-hover); }
+  .grid.list .card { flex-direction: row; }
+  .grid.list .thumb { width: 260px; flex: none; aspect-ratio: 16/9; align-self: flex-start; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .thumb { position: relative; aspect-ratio: 16/9; background: var(--line); overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .num { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; color: #fff; background: rgba(0,0,0,.62); backdrop-filter: blur(6px); }
+  .dur { position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; border-radius: 7px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,.75); font-variant-numeric: tabular-nums; }
+  .body { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+  .date { font-size: 12px; color: var(--sub); font-weight: 600; }
+  .title { font-weight: 750; font-size: 15.5px; line-height: 1.4; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .desc { font-size: 13px; color: var(--sub); white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 10px; }
+  .acts button, .acts a { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--line); background: var(--bg2); color: var(--text);
+                          padding: 7px 6px; border-radius: 10px; font-size: 12.5px; font-weight: 650; transition: .15s; }
+  .acts button:hover, .acts a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .flash { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--ok) 88%, #000); color: #fff;
+           font-weight: 800; font-size: 17px; opacity: 0; pointer-events: none; transition: opacity .2s; gap: 6px; text-align: center; }
+  .card.copied .flash { opacity: 1; }
+  .flash svg { width: 38px; height: 38px; }
+  .sentinel { height: 1px; }
+
+  /* skeleton */
+  .skel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .skel i { display: block; background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 50%, var(--bg2)) 50%, var(--line) 75%); background-size: 200% 100%; animation: sh 1.2s infinite; }
+  .skel .a { aspect-ratio: 16/9; } .skel .b { height: 14px; margin: 16px; border-radius: 8px; } .skel .c { height: 12px; margin: 0 16px 18px; width: 60%; border-radius: 8px; }
+  @keyframes sh { to { background-position: -200% 0; } }
+
+  /* FAB */
+  .fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 40; display: none; align-items: center; gap: 10px;
+         border: 0; padding: 15px 22px 15px 18px; border-radius: 99px; color: #fff; font-weight: 750; font-size: 14.5px;
+         background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 12px 30px rgba(255,45,74,.45); transition: .18s; }
+  body.loaded .fab { display: inline-flex; animation: rise .4s both; }
+  .fab:hover { transform: translateY(-3px) scale(1.02); }
+  .fab svg { width: 20px; height: 20px; }
+  .fab .pill { background: rgba(255,255,255,.25); padding: 2px 9px; border-radius: 99px; font-size: 12px; }
+  @media (max-width: 560px) { .fab .lbl { display: none; } .fab { padding: 16px; } .grid.list .card { flex-direction: column; } .grid.list .thumb { width: 100%; } .go { padding: 0 16px; } }
+
+  /* toast */
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); background: #1f1f27; color: #fff; padding: 11px 20px; border-radius: 99px;
+           font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: .22s; z-index: 80; box-shadow: var(--shadow-lg); display: flex; gap: 8px; align-items: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast svg { width: 17px; height: 17px; color: #4ade80; }
+
+  /* dialog */
+  dialog { border: 1px solid var(--line); border-radius: 24px; padding: 0; width: min(520px, calc(100vw - 28px)); background: var(--bg2); color: var(--text); box-shadow: var(--shadow-lg); }
+  dialog::backdrop { background: rgba(10,10,20,.55); backdrop-filter: blur(4px); }
+  .dlg { padding: 24px; }
+  .dlg h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.02em; }
+  .dlg .lead { margin: 0 0 18px; color: var(--sub); font-size: 13.5px; }
+  .dlg label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 6px; }
+  .keyrow { display: flex; gap: 8px; }
+  .keyrow input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--input); color: var(--text); font-size: 14.5px; outline: none; font-family: ui-monospace, Menlo, monospace; }
+  .keyrow input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .keyrow button { border: 1px solid var(--line); background: var(--bg2); border-radius: 12px; padding: 0 14px; font-weight: 650; font-size: 13px; }
+  .chk { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--accent); }
+  details { margin-top: 16px; background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; font-size: 13px; }
+  details summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  details ol { margin: 10px 0 0; padding-left: 20px; color: var(--sub); } details li { margin: 4px 0; }
+  details a { color: var(--accent); }
+  .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+  .btn { border: 1px solid var(--line); background: var(--bg2); border-radius: 12px; padding: 11px 20px; font-weight: 700; font-size: 14px; }
+  .btn.primary { border: 0; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+
+  footer { text-align: center; color: var(--sub); font-size: 12px; padding: 0 0 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+      Channel Copier
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="テーマ切替" aria-label="テーマ切替">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="setBtn" title="設定" aria-label="設定">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>チャンネルの動画を、<br><span class="grad">題名も説明もワンクリック</span>でコピー</h1>
+    <p>YouTubeチャンネルのURLを貼るだけ。全動画を古い順に並べて、クリックするだけでコピー。まとめてtxt保存もできます。</p>
+    <div class="search">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+      <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/@チャンネル名">
+      <button class="go" id="go">読み込む</button>
+    </div>
+    <div class="hint">対応: <code>@ハンドル</code> <code>/channel/UC…</code> <code>/user/…</code> <code>/c/…</code>(動画・ショート・ライブ配信すべて)</div>
+    <div class="progress" id="prog"><i></i></div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><b>1</b><h3>APIキーを設定</h3><p>右上の⚙から、無料のYouTube Data APIキーを入力。キーはこのブラウザにだけ保存されます。</p></div>
+    <div class="step"><b>2</b><h3>URLを貼る</h3><p>チャンネルのURLか@ハンドルを貼って「読み込む」。投稿が古い順に並びます。</p></div>
+    <div class="step"><b>3</b><h3>クリックでコピー</h3><p>カードを押すと題名と説明をコピー。右下のボタンで全動画を.txtに保存できます。</p></div>
+  </section>
+
+  <div class="channel" id="channel">
+    <img class="avatar" id="chAvatar" alt="">
+    <div class="ch-info"><div class="ch-name" id="chName"></div><div class="ch-sub" id="chSub"></div></div>
+    <a class="ch-link" id="chLink" target="_blank" rel="noopener">YouTubeで開く</a>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <label class="filter">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="filter" placeholder="題名・説明で絞り込み" autocomplete="off">
+    </label>
+    <div class="seg" id="orderSeg"><button data-v="asc" class="on">古い順</button><button data-v="desc">新しい順</button></div>
+    <div class="seg" id="viewSeg"><button data-v="grid" class="on">グリッド</button><button data-v="list">リスト</button></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <footer>YouTube Data API v3 を使用 · APIキーはあなたのブラウザ内にのみ保存されます</footer>
+</div>
+
+<button class="fab" id="dl" title="全動画の題名と説明を .txt で保存">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+  <span class="lbl">全動画の題名・説明を .txt で保存</span><span class="pill" id="fabCount">0</span>
+</button>
+<div class="toast" id="toast"></div>
+
+<dialog id="settings">
+  <div class="dlg">
+    <h2>設定</h2>
+    <p class="lead">YouTubeの情報を取得するために、あなた専用のAPIキーが必要です(無料)。</p>
+    <label for="apikey">YouTube Data API v3 キー</label>
+    <div class="keyrow">
+      <input id="apikey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+      <button id="eye" type="button">表示</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="optMeta"> txtにURLと投稿日も含める</label>
+    <details>
+      <summary>APIキーの取得方法</summary>
+      <ol>
+        <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> でプロジェクトを作成</li>
+        <li>「APIとサービス」→「ライブラリ」で <b>YouTube Data API v3</b> を有効化</li>
+        <li>「認証情報」→「認証情報を作成」→「APIキー」</li>
+        <li>おすすめ: キーの制限で「HTTPリファラー」にこのサイトのURL(例: <code>https://ユーザー名.github.io/*</code>)を指定</li>
+      </ol>
+    </details>
+    <div class="dlg-foot">
+      <button class="btn" id="setClose" type="button">閉じる</button>
+      <button class="btn primary" id="setSave" type="button">保存</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  const state = { videos: [], channel: null, order: 'asc', view: 'grid', q: '', list: [], rendered: 0 };
+  const CHUNK = 48;
+
+  /* ---------- theme ---------- */
+  const root = document.documentElement;
+  const savedTheme = store.get('cc_theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  $('#themeBtn').onclick = () => {
+    const dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); store.set('cc_theme', next);
+  };
+
+  /* ---------- helpers ---------- */
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') el.className = v; else if (k.startsWith('on')) el[k] = v; else el.setAttribute(k, v);
+    }
+    for (const kid of kids) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+    return el;
+  }
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast'); t.innerHTML = ICON_CHECK; t.append(msg); t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = h('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+  }
+  function fmtDate(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }); }
+  function fmtDur(iso) {
+    const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || '');
+    if (!m) return '';
+    const H = +m[1] || 0, M = +m[2] || 0, S = +m[3] || 0;
+    const p = n => String(n).padStart(2, '0');
+    return H ? `${H}:${p(M)}:${p(S)}` : `${M}:${p(S)}`;
+  }
+  function setStatus(msg, err) { const s = $('#status'); s.textContent = msg || ''; s.classList.toggle('err', !!err); }
+  function setProgress(p) { const bar = $('#prog'); bar.classList.toggle('on', p != null); if (p != null) bar.firstElementChild.style.width = Math.round(p * 100) + '%'; }
+
+  /* ---------- API ---------- */
+  const API = 'https://www.googleapis.com/youtube/v3/';
+  const REASONS = {
+    keyInvalid: 'APIキーが正しくありません。⚙設定を確認してください。',
+    quotaExceeded: '本日のAPI利用上限に達しました。明日もう一度お試しください。',
+    accessNotConfigured: 'Google Cloudで「YouTube Data API v3」が有効になっていません。',
+    ipRefererBlocked: 'APIキーのHTTPリファラー制限が、このサイトのURLと一致していません。',
+    forbidden: 'APIへのアクセスが拒否されました。キーの設定を確認してください。'
+  };
+  async function api(endpoint, params) {
+    const key = store.get('cc_key');
+    if (!key) throw new Error('NOKEY');
+    const res = await fetch(API + endpoint + '?' + new URLSearchParams({ ...params, key }));
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const e = data.error || {}; const reason = (e.errors && e.errors[0] && e.errors[0].reason) || '';
+      throw new Error(REASONS[reason] || (e.message ? 'APIエラー: ' + e.message : 'APIエラー (' + res.status + ')'));
+    }
+    return data;
+  }
+
+  async function resolveChannel(input) {
+    let s = input.trim();
+    if (!s) throw new Error('URLを入力してください。');
+    const part = 'snippet,contentDetails,statistics';
+    let m;
+    if ((m = /youtube\.com\/channel\/(UC[\w-]{22})/i.exec(s)) || (m = /^(UC[\w-]{22})$/.exec(s))) return pick(await api('channels', { part, id: m[1] }));
+    if ((m = /youtube\.com\/(@[^\/?#]+)/i.exec(s)) || (m = /^(@[^\/?#\s]+)$/.exec(s))) return pick(await api('channels', { part, forHandle: decodeURIComponent(m[1]) }));
+    if ((m = /youtube\.com\/user\/([^\/?#]+)/i.exec(s))) return pick(await api('channels', { part, forUsername: decodeURIComponent(m[1]) }));
+    if ((m = /youtube\.com\/c\/([^\/?#]+)/i.exec(s))) {
+      const r = await api('search', { part: 'snippet', type: 'channel', q: decodeURIComponent(m[1]), maxResults: 1 });
+      if (!r.items || !r.items.length) throw new Error('チャンネルが見つかりませんでした。');
+      return pick(await api('channels', { part, id: r.items[0].snippet.channelId }));
+    }
+    if (!/[\/:.]/.test(s)) return pick(await api('channels', { part, forHandle: '@' + s }));
+    throw new Error('チャンネルURLの形式を認識できません。@ハンドル形式のURLをお試しください。');
+  }
+  function pick(r) {
+    if (!r.items || !r.items.length) throw new Error('チャンネルが見つかりませんでした。');
+    return r.items[0];
+  }
+
+  async function loadAll(ch) {
+    const uploads = ch.contentDetails.relatedPlaylists.uploads;
+    const ids = []; let token = '';
+    const total = +((ch.statistics || {}).videoCount) || 0;
+    do {
+      const r = await api('playlistItems', { part: 'contentDetails', playlistId: uploads, maxResults: 50, ...(token ? { pageToken: token } : {}) });
+      for (const it of r.items || []) ids.push(it.contentDetails.videoId);
+      token = r.nextPageToken || '';
+      setStatus(`動画リストを取得中… ${ids.length}${total ? ' / 約' + total : ''} 本`);
+      setProgress(total ? Math.min(0.4, (ids.length / total) * 0.4) : 0.2);
+    } while (token);
+    if (!ids.length) throw new Error('このチャンネルには公開動画がありません。');
+
+    const batches = []; for (let i = 0; i < ids.length; i += 50) batches.push(ids.slice(i, i + 50));
+    const out = []; let done = 0, next = 0;
+    async function worker() {
+      while (next < batches.length) {
+        const b = batches[next++];
+        const r = await api('videos', { part: 'snippet,contentDetails', id: b.join(','), maxResults: 50 });
+        for (const v of r.items || []) {
+          out.push({ id: v.id, title: v.snippet.title || '', description: v.snippet.description || '', date: v.snippet.publishedAt, dur: v.contentDetails && v.contentDetails.duration });
+        }
+        done++; setStatus(`題名と説明を取得中… ${Math.min(done * 50, ids.length)} / ${ids.length} 本`);
+        setProgress(0.4 + (done / batches.length) * 0.6);
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    out.sort((a, b) => new Date(a.date) - new Date(b.date));
+    out.forEach((v, i) => v.n = i + 1);
+    return out;
+  }
+
+  /* ---------- render ---------- */
+  function skeletons() {
+    const g = $('#grid'); g.innerHTML = '';
+    for (let i = 0; i < 6; i++) g.append(h('div', { class: 'skel' }, h('i', { class: 'a' }), h('i', { class: 'b' }), h('i', { class: 'c' })));
+  }
+  function makeCard(v, idx) {
+    const flash = h('div', { class: 'flash' }); flash.innerHTML = ICON_CHECK; flash.append('コピーしました');
+    const thumb = h('div', { class: 'thumb' },
+      h('img', { src: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, loading: 'lazy', alt: '' }),
+      h('span', { class: 'num' }, '#' + v.n));
+    const d = fmtDur(v.dur); if (d) thumb.append(h('span', { class: 'dur' }, d));
+    const act = (label, fn) => h('button', { type: 'button', onclick: e => { e.stopPropagation(); fn(); } }, label);
+    const card = h('article', { class: 'card', tabindex: '0', role: 'button', 'aria-label': v.title + ' をコピー', style: `animation-delay:${Math.min(idx % CHUNK, 12) * 25}ms` },
+      thumb,
+      h('div', { class: 'body' },
+        h('div', { class: 'date' }, fmtDate(v.date)),
+        h('div', { class: 'title' }, v.title),
+        h('div', { class: 'desc' }, v.description || '(説明なし)'),
+        h('div', { class: 'acts' },
+          act('題名のみ', () => { copyText(v.title); toast('題名をコピーしました'); }),
+          act('説明のみ', () => { copyText(v.description); toast('説明をコピーしました'); }),
+          h('a', { href: 'https://www.youtube.com/watch?v=' + v.id, target: '_blank', rel: 'noopener', onclick: e => e.stopPropagation() }, '開く'))),
+      flash);
+    const copyBoth = async () => {
+      await copyText(`${v.title}\n\n${v.description}`);
+      card.classList.add('copied'); toast('題名と説明をコピーしました');
+      setTimeout(() => card.classList.remove('copied'), 900);
+    };
+    card.onclick = copyBoth;
+    card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyBoth(); } };
+    return card;
+  }
+
+  let io;
+  function renderList() {
+    const q = state.q.trim().toLowerCase();
+    let list = q ? state.videos.filter(v => (v.title + '\n' + v.description).toLowerCase().includes(q)) : state.videos.slice();
+    if (state.order === 'desc') list.reverse();
+    state.list = list; state.rendered = 0;
+    const g = $('#grid'); g.innerHTML = ''; g.classList.toggle('list', state.view === 'list');
+    $('#count').textContent = q ? `${list.length} / ${state.videos.length} 本` : `${state.videos.length} 本`;
+    if (!list.length) { g.append(h('p', { style: 'grid-column:1/-1;text-align:center;color:var(--sub);padding:40px 0' }, '該当する動画がありません')); return; }
+    renderMore();
+  }
+  function renderMore() {
+    const g = $('#grid'); const old = g.querySelector('.sentinel'); if (old) old.remove();
+    const end = Math.min(state.rendered + CHUNK, state.list.length);
+    const frag = document.createDocumentFragment();
+    for (let i = state.rendered; i < end; i++) frag.append(makeCard(state.list[i], i));
+    g.append(frag); state.rendered = end;
+    if (end < state.list.length) {
+      const s = h('div', { class: 'sentinel' }); g.append(s);
+      if (io) io.disconnect();
+      io = new IntersectionObserver(es => { if (es[0].isIntersecting) renderMore(); }, { rootMargin: '600px' });
+      io.observe(s);
+    }
+  }
+
+  /* ---------- main flow ---------- */
+  async function load() {
+    const input = $('#url').value;
+    if (!store.get('cc_key')) { openSettings(); setStatus('先にAPIキーを設定してください。', true); return; }
+    $('#go').disabled = true; setStatus('チャンネルを検索中…'); setProgress(0.05); skeletons();
+    document.body.classList.remove('loaded');
+    try {
+      const ch = await resolveChannel(input);
+      const sn = ch.snippet;
+      const videos = await loadAll(ch);
+      state.channel = { id: ch.id, name: sn.title, thumb: (sn.thumbnails.default || {}).url, handle: sn.customUrl };
+      state.videos = videos; state.q = ''; $('#filter').value = '';
+      $('#chName').textContent = sn.title;
+      $('#chSub').textContent = `${videos.length} 本の動画 · ${fmtDate(videos[0].date)} 〜 ${fmtDate(videos[videos.length - 1].date)}`;
+      $('#chAvatar').src = state.channel.thumb || '';
+      $('#chLink').href = 'https://www.youtube.com/channel/' + ch.id;
+      $('#fabCount').textContent = videos.length;
+      document.body.classList.add('loaded');
+      setStatus(''); setProgress(null);
+      renderList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      $('#grid').innerHTML = ''; setProgress(null);
+      if (e.message === 'NOKEY') { openSettings(); setStatus('先にAPIキーを設定してください。', true); }
+      else setStatus(e.message || String(e), true);
+    }
+    $('#go').disabled = false;
+  }
+  $('#go').onclick = load;
+  $('#url').addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+
+  /* toolbar */
+  let ft; $('#filter').addEventListener('input', e => { clearTimeout(ft); ft = setTimeout(() => { state.q = e.target.value; renderList(); }, 150); });
+  function seg(id, key) {
+    $(id).addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      state[key] = b.dataset.v; renderList();
+    });
+  }
+  seg('#orderSeg', 'order'); seg('#viewSeg', 'view');
+
+  /* download txt */
+  $('#dl').onclick = () => {
+    const meta = store.get('cc_meta') === '1';
+    const sep = '\n' + '='.repeat(48) + '\n\n';
+    const text = state.videos.map(v => {
+      const head = `【${v.n}】${v.title}`;
+      const m = meta ? `\n${'https://www.youtube.com/watch?v=' + v.id}\n${fmtDate(v.date)}` : '';
+      return `${head}${m}\n\n${v.description}`;
+    }).join(sep) + '\n';
+    const blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: (state.channel.name || 'channel').replace(/[\\/:*?"<>|]/g, '_') + '_全動画.txt' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('txtを保存しました');
+  };
+
+  /* settings */
+  const dlg = $('#settings');
+  function openSettings() {
+    $('#apikey').value = store.get('cc_key') || '';
+    $('#optMeta').checked = store.get('cc_meta') === '1';
+    dlg.showModal();
+  }
+  $('#setBtn').onclick = openSettings;
+  $('#setClose').onclick = () => dlg.close();
+  $('#eye').onclick = () => { const i = $('#apikey'); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; $('#eye').textContent = show ? '隠す' : '表示'; };
+  $('#setSave').onclick = () => {
+    store.set('cc_key', $('#apikey').value.trim());
+    store.set('cc_meta', $('#optMeta').checked ? '1' : '0');
+    dlg.close(); setStatus(''); toast('設定を保存しました');
+  };
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  if (!store.get('cc_key')) setStatus('はじめに右上の⚙からAPIキーを設定してください。');
+})();
+</script>
+</body>
+</html>
